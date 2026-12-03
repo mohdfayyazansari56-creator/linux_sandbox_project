@@ -1,0 +1,56 @@
+LINUX-BASED APPLICATION SANDBOX - QUICK START (Kali / Ubuntu)
+CSET-213 Linux & Shell Programming - Bennett University
+Team: Trisha Verma, Kanishka Sharma, Mohd Shad
+=====================================================================
+
+1. Open a terminal in the folder that contains this file, e.g.:
+
+       cd ~/Downloads/linux-sandbox
+
+2. Install the build tools (once):
+
+       sudo apt update
+       sudo apt install -y build-essential util-linux iproute2 procps
+
+3. Make the scripts executable (needed if the folder was copied via
+   WhatsApp, Google Drive, a pendrive, etc.):
+
+       chmod +x scripts/*.sh
+
+4. Check the system and build:
+
+       ./scripts/check_system.sh
+       make
+
+5. Run the automated tests (should say "22 passed, 0 failed"):
+
+       sudo ./scripts/run_tests.sh
+
+6. Run the guided demo (press Enter before each step):
+
+       sudo ./scripts/demo.sh
+
+7. Try it yourself:
+
+       sudo ./build/sandbox -- ps aux
+       sudo ./build/sandbox -w build/tests -- /work/hello
+       sudo ./build/sandbox -t 120 -i -- /bin/bash     (type 'exit' to leave)
+
+   Reports are saved in the  reports/  folder.
+   See a summary of all reports:   ./scripts/summarize_reports.sh
+
+---------------------------------------------------------------------
+Files
+  README.md                 full documentation (options, design, how it works)
+  docs/Project_Report.md    project report - fill in the "Observed" column
+                            of the testing table and add screenshots
+  docs/Viva_Questions.md    likely viva questions with answers
+  src/                      C source code of the sandbox
+  tests/                    small test programs used in the demo
+  scripts/                  Bash scripts (check, demo, tests, inspect, summary)
+
+Troubleshooting
+  "Permission denied" on a script  ->  chmod +x scripts/*.sh
+  "make: gcc: not found"            ->  step 2
+  Something else fails              ->  copy the full terminal output and
+                                        send it to the team / Claude
